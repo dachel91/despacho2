@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @import "tailwindcss";
+      @theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-destructive: var(--destructive);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root { --radius: 0.75rem;
+        --secondary-foreground: #1e3a8a;
+        --card: #ffffff;
+        --font-sans: Inter, sans-serif;
+        --border: #e2e8f0;
+        --input: #e2e8f0;
+        --secondary: #f1f5f9;
+        --ring: #1e3a8a;
+        --muted: #94a3b8;
+        --muted-foreground: #64748b;
+        --foreground: #1e293b;
+        --background: #f8fafc;
+        --tertiary: #10b981;
+        --primary: #1e3a8a;
+        --card-foreground: #1e293b;
+        --font-heading: Inter, sans-serif;
+        --primary-foreground: #ffffff;
+        --destructive: #ef4444;
+        --accent: #f59e0b; }
+    </style>
+  </head>
+  <body>
+<div class="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground">
+  <!-- Header -->
+  <header class="bg-primary text-primary-foreground p-4 shadow-md sticky top-0 z-10">
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex flex-col">
+        <div class="flex items-center gap-2">
+          <iconify-icon icon="lucide:layers" class="text-2xl"></iconify-icon>
+          <h1 class="text-xl font-heading font-bold tracking-tight">Despacho Central</h1>
+        </div>
+        <div class="flex items-center gap-1.5 mt-0.5">
+          <span class="w-2 h-2 bg-tertiary rounded-full animate-pulse"></span>
+          <span class="text-[10px] font-medium opacity-80 uppercase tracking-wider">SQL Server Local: Conectado</span>
+        </div>
+      </div>
+      <button class="p-2 hover:bg-white/10 rounded-full transition-colors relative">
+        <iconify-icon icon="lucide:bell" class="text-xl"></iconify-icon>
+        <span class="absolute top-1 right-1 w-2 h-2 bg-accent rounded-full border-2 border-primary"></span>
+      </button>
+    </div>
+    
+    <!-- Search Bar -->
+    <div class="relative">
+      <iconify-icon icon="lucide:search" class="absolute left-3 top-1/2 -translate-y-1/2 text-primary/50 text-lg"></iconify-icon>
+      <input type="text" placeholder="Buscar factura, orden o cliente..." class="w-full bg-white text-foreground pl-10 pr-4 py-3 rounded-xl border-none focus:ring-2 focus:ring-accent transition-all text-sm shadow-inner" />
+    </div>
+  </header>
+
+  <!-- Filter Chips -->
+  <div class="flex gap-2 overflow-x-auto p-4 scrollbar-hide">
+    <button class="whitespace-nowrap px-4 py-2 rounded-full bg-primary text-primary-foreground text-xs font-semibold shadow-sm">Todos</button>
+    <button class="whitespace-nowrap px-4 py-2 rounded-full bg-white text-muted-foreground border border-border text-xs font-semibold hover:bg-secondary transition-colors">En Almacén</button>
+    <button class="whitespace-nowrap px-4 py-2 rounded-full bg-white text-muted-foreground border border-border text-xs font-semibold hover:bg-secondary transition-colors">Cobrado</button>
+    <button class="whitespace-nowrap px-4 py-2 rounded-full bg-white text-muted-foreground border border-border text-xs font-semibold hover:bg-secondary transition-colors">Pagado</button>
+    <button class="whitespace-nowrap px-4 py-2 rounded-full bg-white text-muted-foreground border border-border text-xs font-semibold hover:bg-secondary transition-colors">Listo</button>
+    <button class="whitespace-nowrap px-4 py-2 rounded-full bg-white text-muted-foreground border border-border text-xs font-semibold hover:bg-secondary transition-colors">Revisada</button>
+    <button class="whitespace-nowrap px-4 py-2 rounded-full bg-white text-muted-foreground border border-border text-xs font-semibold hover:bg-secondary transition-colors">Entregada</button>
+  </div>
+
+  <!-- Invoice List -->
+  <main class="flex-1 px-4 pb-24 space-y-3 overflow-y-auto max-h-[800px]">
+    <!-- Invoice Card 1 -->
+    <div class="bg-card border border-border rounded-xl p-4 shadow-sm active:scale-[0.98] transition-transform cursor-pointer">
+      <div class="flex justify-between items-start mb-2">
+        <div>
+          <span class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">Factura</span>
+          <p class="text-sm font-bold text-primary">#F-2024-001</p>
+        </div>
+        <span class="px-2 py-1 rounded-md bg-muted text-muted-foreground text-[10px] font-bold uppercase border border-border">En Almacén</span>
+      </div>
+      <div class="grid grid-cols-2 gap-y-2 text-xs mb-3">
+        <div>
+          <p class="text-muted-foreground">Orden</p>
+          <p class="font-semibold">#ORD-8821</p>
+        </div>
+        <div>
+          <p class="text-muted-foreground">Cliente</p>
+          <p class="font-semibold truncate">Juan Pérez</p>
+        </div>
+        <div>
+          <p class="text-muted-foreground">Comercial</p>
+          <p class="font-semibold">Carlos Ruiz</p>
+        </div>
+        <div>
+          <p class="text-muted-foreground">Fecha Compra</p>
+          <p class="font-semibold">24 May, 2024</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-dashed border-border">
+        <div class="flex items-center gap-1 text-muted-foreground">
+          <iconify-icon icon="lucide:package" class="text-sm"></iconify-icon>
+          <span class="text-[11px]">4 Artículos</span>
+        </div>
+        <iconify-icon icon="lucide:arrow-right" class="text-primary"></iconify-icon>
+      </div>
+    </div>
+
+    <!-- Invoice Card 2 -->
+    <div class="bg-card border border-border rounded-xl p-4 shadow-sm active:scale-[0.98] transition-transform cursor-pointer">
+      <div class="flex justify-between items-start mb-2">
+        <div>
+          <span class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">Factura</span>
+          <p class="text-sm font-bold text-primary">#F-2024-002</p>
+        </div>
+        <span class="px-2 py-1 rounded-md bg-primary/10 text-primary text-[10px] font-bold uppercase border border-primary/20">Cobrado</span>
+      </div>
+      <div class="grid grid-cols-2 gap-y-2 text-xs mb-3">
+        <div>
+          <p class="text-muted-foreground">Orden</p>
+          <p class="font-semibold">#ORD-8822</p>
+        </div>
+        <div>
+          <p class="text-muted-foreground">Cliente</p>
+          <p class="font-semibold truncate">María García</p>
+        </div>
+        <div>
+          <p class="text-muted-foreground">Comercial</p>
+          <p class="font-semibold">Carlos Ruiz</p>
+        </div>
+        <div>
+          <p class="text-muted-foreground">Fecha Compra</p>
+          <p class="font-semibold">23 May, 2024</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-dashed border-border">
+        <div class="flex items-center gap-1 text-muted-foreground">
+          <iconify-icon icon="lucide:package" class="text-sm"></iconify-icon>
+          <span class="text-[11px]">2 Artículos</span>
+        </div>
+        <iconify-icon icon="lucide:arrow-right" class="text-primary"></iconify-icon>
+      </div>
+    </div>
+
+    <!-- Invoice Card 3 -->
+    <div class="bg-card border border-border rounded-xl p-4 shadow-sm active:scale-[0.98] transition-transform cursor-pointer">
+      <div class="flex justify-between items-start mb-2">
+        <div>
+          <span class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">Factura</span>
+          <p class="text-sm font-bold text-primary">#F-2024-003</p>
+        </div>
+        <span class="px-2 py-1 rounded-md bg-accent/10 text-accent text-[10px] font-bold uppercase border border-accent/20">Listo</span>
+      </div>
+      <div class="grid grid-cols-2 gap-y-2 text-xs mb-3">
+        <div>
+          <p class="text-muted-foreground">Orden</p>
+          <p class="font-semibold">#ORD-8823</p>
+        </div>
+        <div>
+          <p class="text-muted-foreground">Cliente</p>
+          <p class="font-semibold truncate">Tech Solutions SL</p>
+        </div>
+        <div>
+          <p class="text-muted-foreground">Comercial</p>
+          <p class="font-semibold">Ana Belén</p>
+        </div>
+        <div>
+          <p class="text-muted-foreground">Fecha Compra</p>
+          <p class="font-semibold">22 May, 2024</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-dashed border-border">
+        <div class="flex items-center gap-1 text-muted-foreground">
+          <iconify-icon icon="lucide:package" class="text-sm"></iconify-icon>
+          <span class="text-[11px]">12 Artículos</span>
+        </div>
+        <iconify-icon icon="lucide:arrow-right" class="text-primary"></iconify-icon>
+      </div>
+    </div>
+
+    <!-- Invoice Card 4 -->
+    <div class="bg-card border border-border rounded-xl p-4 shadow-sm active:scale-[0.98] transition-transform cursor-pointer">
+      <div class="flex justify-between items-start mb-2">
+        <div>
+          <span class="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">Factura</span>
+          <p class="text-sm font-bold text-primary">#F-2024-004</p>
+        </div>
+        <span class="px-2 py-1 rounded-md bg-tertiary/10 text-tertiary text-[10px] font-bold uppercase border border-tertiary/20">Pagado</span>
+      </div>
+      <div class="grid grid-cols-2 gap-y-2 text-xs mb-3">
+        <div>
+          <p class="text-muted-foreground">Orden</p>
+          <p class="font-semibold">#ORD-8824</p>
+        </div>
+        <div>
+          <p class="text-muted-foreground">Cliente</p>
+          <p class="font-semibold truncate">Roberto Sánchez</p>
+        </div>
+        <div>
+          <p class="text-muted-foreground">Comercial</p>
+          <p class="font-semibold">Ana Belén</p>
+        </div>
+        <div>
+          <p class="text-muted-foreground">Fecha Compra</p>
+          <p class="font-semibold">21 May, 2024</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-3 border-t border-dashed border-border">
+        <div class="flex items-center gap-1 text-muted-foreground">
+          <iconify-icon icon="lucide:package" class="text-sm"></iconify-icon>
+          <span class="text-[11px]">1 Artículo</span>
+        </div>
+        <iconify-icon icon="lucide:arrow-right" class="text-primary"></iconify-icon>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="absolute bottom-0 left-0 right-0 bg-white border-t border-border flex justify-around items-center p-3 pb-6 shadow-lg">
+    <button class="flex flex-col items-center gap-1 text-primary">
+      <iconify-icon icon="lucide:house" class="text-xl"></iconify-icon>
+      <span class="text-[10px] font-bold">Inicio</span>
+    </button>
+    <button class="flex flex-col items-center gap-1 text-muted-foreground">
+      <iconify-icon icon="lucide:chart-bar" class="text-xl"></iconify-icon>
+      <span class="text-[10px]">Reportes</span>
+    </button>
+    <button class="flex flex-col items-center gap-1 text-muted-foreground">
+      <iconify-icon icon="lucide:funnel" class="text-xl"></iconify-icon>
+      <span class="text-[10px]">Filtros</span>
+    </button>
+    <button class="flex flex-col items-center gap-1 text-muted-foreground">
+      <iconify-icon icon="lucide:user" class="text-xl"></iconify-icon>
+      <span class="text-[10px]">Perfil</span>
+    </button>
+  </nav>
+</div>
+</body></html>

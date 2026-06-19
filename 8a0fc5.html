@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&family=Fira+Code:wght@300..700&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <style type="text/tailwindcss">
+      @import "tailwindcss";
+      @theme inline {
+        --color-background: var(--background);
+        --color-foreground: var(--foreground);
+        --color-primary: var(--primary);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-secondary: var(--secondary);
+        --color-secondary-foreground: var(--secondary-foreground);
+        --color-tertiary: var(--tertiary);
+        --color-muted: var(--muted);
+        --color-muted-foreground: var(--muted-foreground);
+        --color-accent: var(--accent);
+        --color-destructive: var(--destructive);
+        --color-card: var(--card);
+        --color-card-foreground: var(--card-foreground);
+        --color-border: var(--border);
+        --color-input: var(--input);
+        --color-ring: var(--ring);
+        --radius-sm: calc(var(--radius) - 4px);
+        --radius-md: calc(var(--radius) - 2px);
+        --radius-lg: var(--radius);
+        --font-family-sans: var(--font-sans);
+        --font-family-heading: var(--font-heading);
+      }
+      :root { --radius: 0.75rem;
+        --secondary-foreground: #1e3a8a;
+        --card: #ffffff;
+        --font-sans: Inter, sans-serif;
+        --border: #e2e8f0;
+        --input: #e2e8f0;
+        --secondary: #f1f5f9;
+        --ring: #1e3a8a;
+        --muted: #94a3b8;
+        --muted-foreground: #64748b;
+        --foreground: #1e293b;
+        --background: #f8fafc;
+        --tertiary: #10b981;
+        --primary: #1e3a8a;
+        --card-foreground: #1e293b;
+        --font-heading: Inter, sans-serif;
+        --primary-foreground: #ffffff;
+        --destructive: #ef4444;
+        --accent: #f59e0b; }
+    </style>
+  </head>
+  <body>
+<div class="min-h-screen w-full bg-background flex flex-col relative font-sans text-foreground">
+  <!-- Top Bar -->
+  <header class="bg-primary text-primary-foreground p-4 flex items-center justify-between sticky top-0 z-10">
+    <div class="flex items-center gap-3">
+      <button class="p-2 -ml-2 hover:bg-white/10 rounded-full transition-colors">
+        <iconify-icon icon="lucide:arrow-left" class="text-xl"></iconify-icon>
+      </button>
+      <div>
+        <h1 class="text-lg font-heading font-bold">Factura #F-2024-001</h1>
+        <div class="flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 bg-tertiary rounded-full animate-pulse"></span>
+          <p class="text-[10px] opacity-80 uppercase tracking-widest font-semibold text-white">SQL Local • Activo</p>
+        </div>
+      </div>
+    </div>
+    <span class="px-2 py-1 rounded-md bg-white/20 text-white text-[10px] font-bold uppercase border border-white/30 backdrop-blur-sm">En Almacén</span>
+  </header>
+
+  <main class="flex-1 overflow-y-auto max-h-[800px]">
+    <!-- Order Context -->
+    <section class="p-4 space-y-4">
+      <div class="bg-card border border-border rounded-xl p-4 shadow-sm">
+        <div class="grid grid-cols-2 gap-4 text-sm">
+          <div>
+            <p class="text-muted-foreground text-[10px] uppercase font-semibold">Cliente</p>
+            <p class="font-bold">Juan Pérez</p>
+          </div>
+          <div>
+            <p class="text-muted-foreground text-[10px] uppercase font-semibold">Nº Orden</p>
+            <p class="font-bold text-primary">ORD-99281</p>
+          </div>
+          <div class="col-span-2 pt-2 border-t border-border/50">
+            <p class="text-muted-foreground text-[10px] uppercase font-semibold">Fecha de Recogida</p>
+            <p class="font-medium">25 de Mayo, 2024</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checklist (Verification Only) -->
+      <div class="bg-card border border-border rounded-xl overflow-hidden shadow-sm">
+        <div class="bg-secondary p-3 border-b border-border flex justify-between items-center">
+          <h2 class="text-xs font-bold text-primary uppercase tracking-wider">Productos a Despachar</h2>
+          <span class="text-[10px] font-bold bg-white px-2 py-1 rounded border border-border">4 Items</span>
+        </div>
+        
+        <div class="divide-y divide-border">
+          <!-- Item 1 -->
+          <div class="p-4 flex items-center gap-4">
+            <div class="flex-1">
+              <p class="text-sm font-bold">Laptop Pro 14"</p>
+              <p class="text-[10px] text-muted-foreground">SKU: LP-14-001 | Pasillo B-12</p>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] font-bold text-muted-foreground uppercase">Cant.</span>
+              <p class="text-lg font-black text-primary">1</p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="p-4 flex items-center gap-4">
+            <div class="flex-1">
+              <p class="text-sm font-bold">Mouse Inalámbrico Ergo</p>
+              <p class="text-[10px] text-muted-foreground">SKU: MS-ER-02 | Pasillo A-04</p>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] font-bold text-muted-foreground uppercase">Cant.</span>
+              <p class="text-lg font-black text-primary">2</p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="p-4 flex items-center gap-4">
+            <div class="flex-1">
+              <p class="text-sm font-bold">Teclado Mecánico RGB</p>
+              <p class="text-[10px] text-muted-foreground">SKU: KB-RGB-05 | Pasillo A-06</p>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] font-bold text-muted-foreground uppercase">Cant.</span>
+              <p class="text-lg font-black text-primary">1</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Incidence Button -->
+      <button class="w-full flex items-center justify-between p-4 bg-destructive/10 border border-destructive/20 rounded-xl text-destructive hover:bg-destructive/20 transition-colors">
+        <div class="flex items-center gap-3 text-left">
+          <div class="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center">
+            <iconify-icon icon="lucide:circle-alert" class="text-xl"></iconify-icon>
+          </div>
+          <div>
+            <p class="text-sm font-bold">¿Falta algo o hay daños?</p>
+            <p class="text-[10px] opacity-80">Reportar una incidencia con esta orden</p>
+          </div>
+        </div>
+        <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+      </button>
+    </section>
+  </main>
+
+  <!-- Action Footer -->
+  <footer class="p-4 bg-white border-t border-border shadow-2xl">
+    <button class="w-full bg-tertiary text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-transform">
+      <iconify-icon icon="lucide:check-circle" class="text-xl"></iconify-icon>
+      Completar Despacho Total
+    </button>
+  </footer>
+</div>
+</body></html>
